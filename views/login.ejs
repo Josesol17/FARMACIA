@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Farmacia Jafeth</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <!-- CSS Personalizado externo -->
+  <link rel="stylesheet" href="/css/login.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg custom-navbar px-4">
+    <a class="navbar-brand fw-bold" href="#">💊 FARMACIA JAFETH</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="menu">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about-us">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact-us">Contact Us</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Home Section -->
+  <section id="home" class="home-section">
+    <div class="login-box">
+      <h4 class="fw-bold">INICIAR SESION</h4>
+      <p class="text-muted small">Ingrese sus credenciales para continuar</p>
+
+      <form action="/login" method="POST">
+        <div class="mb-3">
+          <input type="text" class="form-control form-control-lg" placeholder="Username" name="usuario" required />
+        </div>
+        <div class="mb-3">
+          <input type="password" class="form-control form-control-lg" placeholder="Password" name="password" required />
+        </div>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <input type="checkbox" id="remember" name="remember" />
+            <label for="remember" class="small">Recordar</label>
+          </div>
+          <a href="#" class="small text-decoration-none">Olvidaste tu Contraseña?</a>
+        </div>
+        <button type="submit" class="btn btn-primary w-100 btn-lg">Ingresar</button>
+      </form>
+
+      <div class="mt-3 text-center">
+        <span class="fw-bold">¿No tienes cuenta?</span>
+        <a href="/registro" class="fw-bold text-primary text-decoration-none">Regístrate aquí</a>
+      </div>
+    </div>
+
+    <div class="image-box">
+      <img src="/img/medical-icon.png" alt="Imagen de farmacia" />
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="services-section">
+    <h3>Nuestros Servicios</h3>
+    <div class="services-cards">
+      <div class="service-card">
+        <h5>Asesoría Farmacéutica</h5>
+        <p>Brindamos atención personalizada y asesoramiento en medicamentos y tratamientos.</p>
+      </div>
+
+      <div class="service-card">
+        <h5>Entrega a Domicilio</h5>
+        <p>Realizamos envíos rápidos y seguros directamente a tu hogar.</p>
+      </div>
+
+      <div class="service-card">
+        <h5>Control de Stock</h5>
+        <p>Manejo eficiente de inventarios para asegurar disponibilidad constante.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us Section -->
+  <section id="about-us" class="about-us-section">
+    <h3>Acerca de Nosotros</h3>
+    <div class="about-content">
+      <p>
+        En <strong>Farmacia Jafeth</strong>, estamos comprometidos con tu salud y bienestar desde hace más de 15 años.
+        Nuestro equipo profesional brinda atención personalizada para ofrecer los mejores productos y servicios farmacéuticos.
+      </p>
+      <p>
+        Contamos con tecnología moderna para la gestión eficiente de inventarios y ventas,
+        asegurando la disponibilidad de medicamentos y un servicio ágil y confiable.
+      </p>
+      <p>
+        Nuestra misión es cuidar de ti y tu familia, ofreciendo confianza, calidad y asesoramiento experto en cada visita.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact Us Section -->
+<footer id="contact-us" class="site-footer">
+  <div class="footer-bar-compact">
+    <div class="footer-info">
+      <span><strong>📍 Dirección:</strong> Av. Principal los Chacos, Santa Cruz, Bolivia</span>
+      <span><strong>📞 Teléfono:</strong> +591 63839710</span>
+      <span><strong>✉️ Correo:</strong> joss@farmaciajafeth.com</span>
+    </div>
+
+    <div class="social-links">
+      <a href="https://facebook.com/farmaciajafeth" target="_blank" aria-label="Facebook">📘</a>
+      <a href="https://twitter.com/farmaciajafeth" target="_blank" aria-label="Twitter">🐦</a>
+      <a href="https://instagram.com/farmaciajafeth" target="_blank" aria-label="Instagram">📸</a>
+      <a href="https://linkedin.com/company/farmaciajafeth" target="_blank" aria-label="LinkedIn">💼</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2025 Farmacia Jafeth. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Actualizar la clase active en el navbar al hacer scroll
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    window.addEventListener("scroll", () => {
+      let current = "";
+
+      sections.forEach((section) => {
+        const sectionTop = section.offsetTop - 80;
+        if (pageYOffset >= sectionTop) {
+          current = section.getAttribute("id");
+        }
+      });
+
+      navLinks.forEach((link) => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === "#" + current) {
+          link.classList.add("active");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

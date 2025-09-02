@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Farmacia Jafeth</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+  <!-- Select2 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+</head>
+<body>
+
+<% if (typeof page === 'undefined' || page !== 'index') { %>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">Farmacia Jafeth</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+        <% if (typeof rol !== 'undefined' && rol === 'admin') { %>
+          <li class="nav-item"><a class="nav-link" href="/usuarios">Usuarios</a></li>
+          <li class="nav-item"><a class="nav-link" href="/medicamentos">Medicamentos</a></li>
+          <li class="nav-item"><a class="nav-link" href="/clientes">Clientes</a></li>
+          <li class="nav-item"><a class="nav-link" href="/ventas">Ventas</a></li>
+          <li class="nav-item"><a class="nav-link" href="/reportes">Reportes</a></li>
+        <% } else if (typeof rol !== 'undefined' && rol === 'encargado') { %>
+          <li class="nav-item"><a class="nav-link" href="/ventas">Ventas</a></li>
+          <li class="nav-item"><a class="nav-link" href="/medicamentos">Stock</a></li>
+          <li class="nav-item"><a class="nav-link" href="/clientes">Clientes</a></li>
+        <% } %>
+        <% if (typeof rol !== 'undefined') { %>
+          <li class="nav-item"><a class="nav-link text-danger" href="/logout">Cerrar sesión</a></li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</nav>
+<% } %>
+
+<!-- Alertas Flash -->
+<div class="container">
+  <% if (typeof success_msg !== 'undefined') { %>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+      <%= success_msg %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  <% } %>
+
+  <% if (typeof error_msg !== 'undefined') { %>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+      <%= error_msg %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  <% } %>
+
+  <!-- Contenido dinámico -->
+  <%- body %>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<!-- Select2 JS -->
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuevo Medicamento</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #e9ecef; /* Fondo de la pantalla */
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    h1 {
+      color: #0d6efd;
+    }
+    .card {
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .form-label {
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+<div class="container mt-5 d-flex justify-content-center">
+  <div class="card shadow-sm p-4 mb-5 bg-white rounded" style="max-width: 600px; width: 100%;">
+    <h1 class="mb-4 text-center fw-bold"><i class="bi bi-plus-circle me-2"></i>Nuevo Medicamento</h1>
+
+    <form action="/admin/medicamentos/nuevo" method="POST" class="needs-validation" novalidate>
+      <!-- Nombre -->
+      <div class="mb-3">
+        <label for="nombre" class="form-label">Medicamento:</label>
+        <input 
+          list="lista-medicamentos" 
+          id="nombre" 
+          name="nombre" 
+          class="form-control form-control-lg" 
+          placeholder="Escribe o selecciona un medicamento" 
+          required
+        >
+        <datalist id="lista-medicamentos">
+          <option value="Abacavir">
+          <option value="Acenocumarol">
+          <option value="Acetato de abiraterona">
+          <option value="Acitretiinoina">
+          <option value="Refrianex">
+          <option value="Pironal Flu Advance">
+          <option value="Broncotosil">
+          <option value="Bagodexin">
+          <option value="Dioxinadol">
+          <option value="Donodol">
+          <option value="Dioxaflex CB Plus">
+          <option value="Metagesic">
+          <option value="Anaflex Mujer">
+          <option value="Ibuprofeno">
+          <option value="Amoxicilina">
+          <option value="Diclofenaco">
+          <option value="Sublingual">
+          <option value="Dioxadol">
+          <option value="Bagomigral">
+          <option value="Refrianex Dia Noche">
+          <option value="Piralgesic">
+          <option value="Metages">
+          <option value="Clorfeniramina">
+          <option value="Dioxaflex">
+          <option value="Pilexil">
+          <option value="LetiAT4 Gel">
+          <option value="Refrianex Tos">
+        </datalist>
+        <div class="invalid-feedback">Por favor ingrese un medicamento válido.</div>
+      </div>
+
+      <!-- Presentación -->
+      <div class="mb-3">
+        <label for="presentacion" class="form-label">Presentación:</label>
+        <input 
+          list="lista-presentaciones" 
+          id="presentacion" 
+          name="presentacion" 
+          class="form-control form-control-lg" 
+          placeholder="Seleccione o escriba presentación" 
+          required
+        >
+        <datalist id="lista-presentaciones">
+          <option value="Tabletas">
+          <option value="Cápsulas">
+          <option value="Jarabe">
+          <option value="Suspensión">
+          <option value="Crema">
+          <option value="Ungüento">
+          <option value="Gotas">
+          <option value="Inyección">
+          <option value="Spray">
+          <option value="Polvo">
+        </datalist>
+        <div class="invalid-feedback">Por favor ingrese una presentación válida.</div>
+      </div>
+
+      <!-- Precio -->
+      <div class="mb-3">
+        <label for="precio" class="form-label">Precio (Bs.):</label>
+        <input 
+          type="number" 
+          step="0.01" 
+          min="0" 
+          class="form-control form-control-lg" 
+          id="precio" 
+          name="precio" 
+          placeholder="Ingrese el precio" 
+          required
+        >
+        <div class="invalid-feedback">Ingrese un precio válido.</div>
+      </div>
+
+      <!-- Stock -->
+      <div class="mb-3">
+        <label for="stock" class="form-label">Stock:</label>
+        <input 
+          type="number" 
+          min="0" 
+          class="form-control form-control-lg" 
+          id="stock" 
+          name="stock" 
+          placeholder="Ingrese la cantidad en stock" 
+          required
+        >
+        <div class="invalid-feedback">Ingrese una cantidad de stock válida.</div>
+      </div>
+
+      <!-- Vencimiento -->
+      <div class="mb-4">
+        <label for="vencimiento" class="form-label">Fecha de Vencimiento:</label>
+        <input 
+          type="date" 
+          class="form-control form-control-lg" 
+          id="vencimiento" 
+          name="vencimiento"
+        >
+      </div>
+
+      <!-- Botones -->
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary btn-lg flex-grow-1"><i class="bi bi-save me-1"></i> Guardar</button>
+        <a href="/admin/medicamentos" class="btn btn-secondary btn-lg flex-grow-1"><i class="bi bi-x-circle me-1"></i> Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Validación de Bootstrap
+  (function () {
+    'use strict'
+    const forms = document.querySelectorAll('.needs-validation')
+    Array.from(forms).forEach(form => {
+      form.addEventListener('submit', event => {
+        if (!form.checkValidity()) {
+          event.preventDefault()
+          event.stopPropagation()
+        }
+        form.classList.add('was-validated')
+      }, false)
+    })
+  })()
+</script>
+</body>
+</html>
+
+

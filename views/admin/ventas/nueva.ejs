@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrar Nueva Venta</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    .card {
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      font-weight: bold;
+      color: #198754;
+    }
+  </style>
+</head>
+<body>
+  <div class="container mt-5">
+    <div class="card">
+      <div class="card-header bg-success text-white">
+        <h1 class="h4 mb-0"><i class="bi bi-cart-plus me-2"></i> Registrar Nueva Venta</h1>
+      </div>
+      <div class="card-body">
+          <form action="/admin/ventas/nueva" method="POST" class="needs-validation" novalidate>
+
+          <!-- Cliente -->
+          <div class="mb-3">
+            <label for="cliente" class="form-label"><i class="bi bi-person-fill me-1"></i> Cliente:</label>
+            <input type="text" id="cliente" name="cliente_nombre" class="form-control" placeholder="Buscar cliente..." list="listaClientes" autocomplete="off" required>
+            <input type="hidden" name="cliente_id" id="cliente_id">
+            <datalist id="listaClientes">
+              <% clientes.forEach(cliente => { %>
+                <option data-id="<%= cliente.id %>" value="<%= cliente.nombre %>"></option>
+              <% }) %>
+            </datalist>
+            <div class="invalid-feedback">Por favor, seleccione un cliente.</div>
+          </div>
+
+          <!-- Medicamento -->
+          <div class="mb-3">
+            <label for="medicamento" class="form-label">
+            <i class="bi bi-capsule me-1"></i> Medicamento:
+            </label>
+              <input type="text" id="medicamento" name="medicamento_nombre" class="form-control" placeholder="Buscar medicamento..." list="listaMedicamentos" autocomplete="off" required>
+              <input type="hidden" name="medicamento_id" id="medicamento_id">
+                <datalist id="listaMedicamentos">
+                <% medicamentos.forEach(m => { %>
+               <option data-id="<%= m.id %>" data-precio="<%= m.precio %>" data-stock="<%= m.stock %>" value="<%= m.nombre %>"></option>
+              <% }) %>
+                   </datalist>
+               <small id="stockInfo" class="form-text text-muted mt-1">Seleccione un medicamento para ver el stock disponible</small>
+             <small id="precioInfo" class="form-text text-muted mt-1">Precio unitario: --</small>
+              <div class="invalid-feedback">Debe seleccionar un medicamento válido.</div>
+          </div>
+
+          <!-- Cantidad -->
+          <div class="mb-3">
+            <label for="cantidad" class="form-label"><i class="bi bi-hash me-1"></i> Cantidad:</label>
+            <input type="number" name="cantidad" id="cantidad" class="form-control" min="1" required>
+            <div class="invalid-feedback">Ingrese una cantidad válida mayor a 0.</div>
+          </div>
+
+          <!-- Botones -->
+          <div class="d-flex justify-content-between">
+            <a href="/admin/ventas" class="btn btn-secondary"><i class="bi bi-arrow-left me-1"></i> Cancelar</a>
+            <button type="submit" class="btn btn-success"><i class="bi bi-save me-1"></i> Registrar Venta</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Cliente
+      const clienteInput = document.getElementById('cliente');
+      const clienteIdInput = document.getElementById('cliente_id');
+
+      clienteInput.addEventListener('input', () => {
+        const option = [...document.getElementById('listaClientes').options]
+          .find(o => o.value === clienteInput.value);
+        clienteIdInput.value = option ? option.dataset.id : '';
+      });
+
+      // Medicamento y stock
+      const medicamentoInput = document.getElementById('medicamento');
+  const medicamentoIdInput = document.getElementById('medicamento_id');
+  const stockInfo = document.getElementById('stockInfo');
+  const precioInfo = document.getElementById('precioInfo');
+  let currentStock = 0;
+  let currentPrecio = 0;
+
+  medicamentoInput.addEventListener('input', () => {
+    const option = [...document.getElementById('listaMedicamentos').options]
+      .find(o => o.value === medicamentoInput.value);
+
+    if (option) {
+      medicamentoIdInput.value = option.dataset.id;
+      currentStock = parseInt(option.dataset.stock, 10) || 0;
+      currentPrecio = parseFloat(option.dataset.precio) || 0;
+
+      stockInfo.textContent = `Stock disponible: ${currentStock}`;
+      stockInfo.classList.remove('text-danger');
+      stockInfo.classList.add('text-muted');
+
+      precioInfo.textContent = `Precio unitario: Bs. ${currentPrecio.toFixed(2)}`;
+      precioInfo.classList.add('text-muted');
+    } else {
+      medicamentoIdInput.value = '';
+      currentStock = 0;
+      currentPrecio = 0;
+
+      stockInfo.textContent = 'Seleccione un medicamento para ver el stock disponible';
+      stockInfo.classList.remove('text-danger');
+      stockInfo.classList.add('text-muted');
+
+      precioInfo.textContent = 'Precio unitario: --';
+    }
+  });
+
+      cantidadInput.addEventListener('input', validarCantidad);
+
+      function validarCantidad() {
+        const cantidad = parseInt(cantidadInput.value, 10);
+        if (!isNaN(cantidad) && currentStock > 0) {
+          if (cantidad > currentStock) {
+            stockInfo.textContent = `Cantidad excede el stock disponible (${currentStock})`;
+            stockInfo.classList.remove('text-muted');
+            stockInfo.classList.add('text-danger');
+            cantidadInput.classList.add('is-invalid');
+          } else {
+            stockInfo.textContent = `Stock disponible: ${currentStock}`;
+            stockInfo.classList.remove('text-danger');
+            stockInfo.classList.add('text-muted');
+            cantidadInput.classList.remove('is-invalid');
+          }
+        }
+      }
+
+      // Bootstrap validation
+      const forms = document.querySelectorAll('.needs-validation');
+      forms.forEach(form => {
+        form.addEventListener('submit', event => {
+          if (!form.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+          form.classList.add('was-validated');
+        }, false);
+      });
+    });
+  </script>
+</body>
+</html>
+
+
+

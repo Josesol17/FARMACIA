@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Medicamentos - Encargado</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #e9ecef;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    h1 { color: #10151b; }
+    .card { border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    .table-danger { background-color: #f8d7da !important; }
+    .badge.bg-success, .badge.bg-warning, .badge.bg-danger { font-weight: 500; }
+  </style>
+</head>
+<body>
+<div class="container mt-5">
+  <div class="card shadow-sm p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+      <h1 class="fw-bold text-center flex-grow-1">📋 Lista de Medicamentos</h1>
+      <a href="/encargado" class="btn btn-secondary btn-lg">
+        <i class="bi bi-house-door me-2"></i> Ir al Menú
+      </a>
+    </div>
+
+    <!-- Buscador -->
+    <div class="d-flex justify-content-end mb-3 flex-wrap gap-2">
+      <form class="d-flex" method="GET" action="/encargado/medicamentos/buscar">
+        <input class="form-control me-2" type="search" name="q"
+               placeholder="Buscar medicamento..."
+               value="<%= typeof q !== 'undefined' ? q : '' %>">
+        <button class="btn btn-primary" type="submit">
+          <i class="bi bi-search me-1"></i> Buscar
+        </button>
+      </form>
+    </div>
+
+    <!-- Tabla -->
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-dark text-center">
+          <tr>
+            <th>Nº</th>
+            <th>Nombre</th>
+            <th>Presentación</th>
+            <th>Precio (Bs.)</th>
+            <th>Stock</th>
+            <th>Fecha de Vencimiento</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% medicamentos.forEach((med, index) => { 
+               const hoy = new Date();
+               const venc = med.vencimiento ? new Date(med.vencimiento) : null;
+               const diffDias = venc ? (venc - hoy) / (1000*60*60*24) : 9999;
+               const alerta = diffDias <= 30;
+          %>
+            <tr class="<%= alerta ? 'table-danger' : '' %>">
+              <td><%= index + 1 %></td>
+              <td class="fw-semibold text-start"><%= med.nombre %></td>
+              <td class="text-center"><%= med.presentacion %></td>
+              <td class="text-center">
+                <% 
+                  const precioNum = Number(med.precio);
+                  let precioClass = '';
+                  if (precioNum <= 50) precioClass = 'bg-success';
+                  else if (precioNum <= 200) precioClass = 'bg-warning text-dark';
+                  else precioClass = 'bg-danger';
+                %>
+                <span class="badge <%= precioClass %>"><%= precioNum.toFixed(2) %> Bs.</span>
+              </td>
+              <td class="text-center"><%= med.stock %></td>
+              <td class="text-center">
+                <% if (med.vencimiento) { %>
+                  <%= new Date(med.vencimiento).toLocaleString('es-BO', {
+                        year:'numeric', month:'2-digit', day:'2-digit',
+                        hour:'2-digit', minute:'2-digit', hour12:true
+                      }) %>
+                <% } else { %>
+                  <span class="text-muted">Sin fecha registrada</span>
+                <% } %>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+
+

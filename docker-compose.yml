@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:15  # especifica versión estable para evitar sorpresas
+    restart: always
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: pass
+      POSTGRES_DB: farmacia
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+    environment:
+      DB_USER: user
+      DB_PASSWORD: pass
+      DB_NAME: farmacia
+      DB_HOST: db
+    command: ["npm", "start"]  # para que use script start de package.json
+
+volumes:
+  postgres_data:
